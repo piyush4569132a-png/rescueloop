@@ -1,4 +1,6 @@
-# Rescue-Surplus (RescueLoop)
+# # RescueLoop
+
+Turning Food Surplus into Social Impact.
 
 A full-stack prototype for reducing surplus-food waste by connecting food donors (caterers) with NGOs and community kitchens. The application helps donors list available food, ranks eligible receivers, routes offers, tracks collection and delivery, and records impact.
 
