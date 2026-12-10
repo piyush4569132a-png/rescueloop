@@ -1,4 +1,4 @@
-# # RescueLoop
+# RescueLoop
 
 Turning Food Surplus into Social Impact.
 
