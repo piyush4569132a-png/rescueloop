@@ -47,7 +47,7 @@ async function LoginPersonas({
         ) : null}
 
         <header>
-          <p className="text-sm font-medium text-emerald-700">Rescue Surplus</p>
+          <p className="text-sm font-medium text-emerald-700">RescueLoop</p>
           <h1 className="text-2xl font-semibold text-slate-900">Sign in to the demo</h1>
         </header>
 

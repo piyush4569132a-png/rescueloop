@@ -1,0 +1,26 @@
+﻿# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Environment variables and secrets
+.env*
+!.env.example
+
+# Local databases
+prisma/dev.db*
+*.db
+*.sqlite
+*.sqlite3
+
+# Build and test output
+dist/
+build/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*

@@ -186,7 +186,7 @@ async function ReceiverOffer({
     <main className="min-h-screen bg-slate-50 px-4 py-10">
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
         <header>
-          <p className="text-sm font-medium text-emerald-700">Rescue Surplus</p>
+          <p className="text-sm font-medium text-emerald-700">RescueLoop</p>
           <h1 className="text-2xl font-semibold text-slate-900">{receiver.name}</h1>
         </header>
 
