@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy-900: #0b1f3a;
+  --color-navy-700: #1e3a5f;
+  --color-emerald-700: #047857;
+  --color-lime-300: #bef264;
+  --color-coral-500: #fb7185;
+  --color-orange-500: #f97316;
+  --color-cream-50: #fdfaf3;
+  --color-cream-100: #f6efdf;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  min-height: 100%;
+  background:
+    radial-gradient(1100px 520px at 0% -8%, rgb(190 242 100 / 0.28), transparent 60%),
+    radial-gradient(900px 480px at 100% 0%, rgb(253 186 116 / 0.3), transparent 60%),
+    var(--color-cream-50);
+  color: var(--color-navy-900);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  color: var(--color-navy-900);
+  letter-spacing: -0.01em;
+}
+
+/* Cards: rounded, soft shadow, lift on hover. */
+.card {
+  border-radius: 1.25rem;
+  background: #ffffff;
+  border: 1px solid rgb(11 31 58 / 0.08);
+  box-shadow: 0 10px 30px -12px rgb(11 31 58 / 0.18);
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+.card:hover {
+  box-shadow: 0 18px 40px -16px rgb(11 31 58 / 0.25);
+  transform: translateY(-2px);
+}
+
+/* Buttons. */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-orange-500), var(--color-coral-500));
+  color: #ffffff;
+  box-shadow: 0 10px 24px -10px rgb(249 115 22 / 0.7);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -10px rgb(249 115 22 / 0.8);
+}
+.btn-secondary {
+  background: #ffffff;
+  color: var(--color-navy-900);
+  border: 1px solid rgb(11 31 58 / 0.15);
+}
+.btn-secondary:hover {
+  background: #f1f5f9;
+}
+
+/* Status badges. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge-emerald { background: #d1fae5; color: #065f46; }
+.badge-lime { background: #ecfccb; color: #3f6212; }
+.badge-orange { background: #ffedd5; color: #9a3412; }
+.badge-coral { background: #ffe4e6; color: #9f1239; }
+
+/* Form fields. */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  border-radius: 0.75rem;
+  border: 1px solid rgb(11 31 58 / 0.18);
+  background: #ffffff;
+  padding: 0.5rem 0.75rem;
+  color: var(--color-navy-900);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-emerald-700);
+  box-shadow: 0 0 0 3px rgb(190 242 100 / 0.5);
+  outline: none;
+}
+
+/* Keyboard focus visible everywhere. */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-lime-300);
+  outline-offset: 2px;
+}
+
+/* Motion. */
+@keyframes rl-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rl-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.rl-rise { animation: rl-rise 520ms ease-out both; }
+.rl-float { animation: rl-float 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-rise,
+  .rl-float { animation: none; }
+  .card,
+  .card:hover,
+  .btn-primary,
+  .btn-primary:hover,
+  .btn-secondary,
+  .btn-secondary:hover {
+    transition: none;
+    transform: none;
+  }
+}
