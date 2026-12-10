@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { computeImpact, type ImpactDonationInput } from "@/lib/impact";
@@ -64,6 +65,7 @@ function StatCard({ label, value, unit, tone }: { label: string; value: string; 
 }
 
 async function ImpactStats() {
+	await connection();
   const donationRows = await prisma.foodDonation.findMany({
     select: { status: true, quantityKg: true, foodType: true, updatedAt: true },
   });

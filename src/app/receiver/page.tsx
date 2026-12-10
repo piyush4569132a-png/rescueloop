@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 
@@ -15,6 +16,7 @@ export default function ReceiverIndexPage() {
 }
 
 async function ReceiverList() {
+  await connection();
   const receivers = await prisma.receiver.findMany({
     select: { id: true, name: true, kind: true, areaName: true, isActive: true },
     orderBy: { name: "asc" },

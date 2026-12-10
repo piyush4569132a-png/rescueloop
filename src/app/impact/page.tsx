@@ -1,4 +1,5 @@
 import { Suspense, type ReactNode } from "react";
+import { connection } from "next/server";
 import { prisma } from "@/lib/db";
 import {
   IMPACT_ASSUMPTIONS,
@@ -182,6 +183,8 @@ function RecentDeliveriesTable({ rows }: { rows: RecentDonationInput[] }) {
 }
 
 async function ImpactContent() {
+  await connection();
+
   const donationRows = await prisma.foodDonation.findMany({
     select: {
       id: true,

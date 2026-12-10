@@ -1,4 +1,4 @@
-import { Prisma, type Claim } from "@prisma/client";
+import { Prisma, type Claim } from "../generated/prisma/client";
 import { prisma } from "@/lib/db";
 
 const MS_PER_MINUTE = 60_000;

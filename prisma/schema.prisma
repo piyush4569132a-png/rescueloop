@@ -1,15 +1,11 @@
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "sqlite"
-  url      = env("DATABASE_URL")
 }
-
-// NOTE: SQLite has no enums and Prisma's @db.* attributes and @@check are not used.
-// All status/kind fields are String columns; allowed values are listed in `///` comments
-// and enforced in application code (src/lib/*).
 
 /// A food caterer who posts surplus donations.
 model Caterer {
@@ -29,50 +25,41 @@ model Caterer {
 /// A receiving organisation (NGO or community kitchen).
 model Receiver {
   id        String   @id @default(cuid())
-  /// Allowed: "NGO" | "COMMUNITY_KITCHEN"
   kind      String
   name      String
   areaName  String
   latitude  Float
   longitude Float
-  /// App-level rule: needKg must be > 0.
   needKg    Float
-  /// App-level rule: needLevel must be between 1 and 5.
   needLevel Int
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  claims          Claim[]
-  matches         Match[]
-  notifications   Notification[]
-  /// Listings whose current (active) receiver is this receiver.
-  donationsOwned  FoodDonation[] @relation("CurrentReceiver")
+  claims         Claim[]
+  matches        Match[]
+  notifications  Notification[]
+  donationsOwned FoodDonation[] @relation("CurrentReceiver")
 }
 
 /// A surplus food listing posted by a caterer.
 model FoodDonation {
-  id          String   @id @default(cuid())
-  catererId   String
-  caterer     Caterer  @relation(fields: [catererId], references: [id])
-  foodType    String
-  description String?
-  /// App-level rule: quantityKg must be > 0.
-  quantityKg  Float
-  pickupByAt  DateTime
-  /// App-level rule: claimWindowMinutes must be > 0.
-  claimWindowMinutes Int @default(30)
-  /// Allowed: "AMBIENT" | "CHILLED" | "FROZEN"
-  storageRequirement String
-  /// Comma-separated allergen list; "" when none.
-  allergens   String   @default("")
-  /// Allowed: POSTED, OFFERED, CLAIMED, COLLECTED, DELIVERED, EXPIRED, CANCELLED, UNPLACED
-  status      String   @default("POSTED")
-  currentReceiverId String?
-  currentReceiver   Receiver? @relation("CurrentReceiver", fields: [currentReceiverId], references: [id])
-  claimDeadlineAt   DateTime?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id                  String   @id @default(cuid())
+  catererId           String
+  caterer             Caterer  @relation(fields: [catererId], references: [id])
+  foodType            String
+  description         String?
+  quantityKg          Float
+  pickupByAt          DateTime
+  claimWindowMinutes  Int      @default(30)
+  storageRequirement  String
+  allergens           String   @default("")
+  status              String   @default("POSTED")
+  currentReceiverId   String?
+  currentReceiver     Receiver? @relation("CurrentReceiver", fields: [currentReceiverId], references: [id])
+  claimDeadlineAt     DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
 
   claims        Claim[]
   matches       Match[]
@@ -86,20 +73,16 @@ model FoodDonation {
 
 /// A receiver's offer/claim on a listing.
 model Claim {
-  id         String       @id @default(cuid())
-  listingId  String
-  listing    FoodDonation @relation(fields: [listingId], references: [id])
-  receiverId String
-  receiver   Receiver     @relation(fields: [receiverId], references: [id])
-  /// Allowed: OFFERED, CLAIMED, RELEASED, COMPLETED
-  status     String
-  offeredAt  DateTime     @default(now())
-  claimDeadlineAt DateTime
-  respondedAt     DateTime?
-  /// DATABASE-LEVEL GUARD: set to listingId while status is OFFERED or CLAIMED, and null otherwise.
-  /// SQLite unique indexes allow multiple NULLs, so at most one active claim per listing
-  /// is enforced by the database. Application code must maintain this value.
-  activeListingKey String? @unique
+  id               String       @id @default(cuid())
+  listingId        String
+  listing          FoodDonation @relation(fields: [listingId], references: [id])
+  receiverId       String
+  receiver         Receiver     @relation(fields: [receiverId], references: [id])
+  status           String
+  offeredAt        DateTime     @default(now())
+  claimDeadlineAt  DateTime
+  respondedAt      DateTime?
+  activeListingKey String?      @unique
 
   @@index([receiverId, status])
   @@index([listingId])
@@ -112,15 +95,12 @@ model Match {
   listing         FoodDonation @relation(fields: [listingId], references: [id])
   receiverId      String
   receiver        Receiver     @relation(fields: [receiverId], references: [id])
-  /// Groups all candidates produced by one scoring run.
   runId           String
   rank            Int
   totalScore      Float
   eligible        Boolean
   exclusionReason String?
-  /// JSON: per-rule raw values, weights and contributions.
   breakdownJson   String
-  /// Human-readable explanation of the score.
   explanation     String
   computedAt      DateTime     @default(now())
 
@@ -128,16 +108,13 @@ model Match {
   @@index([listingId, computedAt])
 }
 
-/// Append-only log of listing status transitions. No updatedAt by design.
+/// Append-only log of listing status transitions.
 model StatusHistory {
   id         String       @id @default(cuid())
   listingId  String
   listing    FoodDonation @relation(fields: [listingId], references: [id])
-  /// Previous status; null for the initial transition.
   fromStatus String?
-  /// Allowed: same as FoodDonation.status
   toStatus   String
-  /// e.g. "CATERER:<id>", "SYSTEM:ESCALATION", "RECEIVER:<id>", "SYSTEM"
   actor      String
   reason     String?
   occurredAt DateTime     @default(now())
@@ -147,19 +124,17 @@ model StatusHistory {
 
 /// A notification addressed to either a receiver or a caterer.
 model Notification {
-  id            String       @id @default(cuid())
-  /// Allowed: "RECEIVER" | "CATERER"
+  id            String        @id @default(cuid())
   recipientType String
-  /// Exactly one of receiverId/catererId must be set, matching recipientType (enforced in app code).
   receiverId    String?
-  receiver      Receiver?    @relation(fields: [receiverId], references: [id])
+  receiver      Receiver?     @relation(fields: [receiverId], references: [id])
   catererId     String?
-  caterer       Caterer?     @relation(fields: [catererId], references: [id])
+  caterer       Caterer?      @relation(fields: [catererId], references: [id])
   listingId     String?
   listing       FoodDonation? @relation(fields: [listingId], references: [id])
-  channel       String       @default("IN_APP")
+  channel       String        @default("IN_APP")
   message       String
-  createdAt     DateTime     @default(now())
+  createdAt     DateTime      @default(now())
   readAt        DateTime?
 
   @@index([receiverId, createdAt])
@@ -173,11 +148,9 @@ model AuditLog {
   entityType String
   entityId   String
   actor      String
-  /// JSON details
   details    String?
   createdAt  DateTime @default(now())
 
   @@index([entityType, entityId])
   @@index([createdAt])
 }
-
