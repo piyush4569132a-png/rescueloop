@@ -40,10 +40,12 @@ A full-stack prototype for reducing surplus-food waste by connecting food donors
 
 1. Clone the repository and enter the project directory:
 
-   ```bash
+
+```bash
 git clone https://github.com/piyush4569132a-png/rescueloop.git
 cd rescueloop
-   ```
+```
+
 
 2. Install dependencies:
 
